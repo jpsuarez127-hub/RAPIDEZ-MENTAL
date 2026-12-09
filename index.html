@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapidez Mental</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <span class="logo" aria-hidden="true">✺</span>
+      <h1>Rapidez Mental</h1>
+    </header>
+
+    <!-- Pantalla de inicio -->
+    <section id="setup" class="screen">
+      <p class="lead">Practica como en los concursos: una pregunta, una respuesta y corrección al instante.</p>
+
+      <h2 class="label">Tema</h2>
+      <div class="chips" id="topics" role="radiogroup" aria-label="Tema">
+        <button type="button" class="chip" role="radio" aria-checked="true" data-value="mixto">Mixto</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="logpot">Logaritmos y potencias</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="seq">Secuencias</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="ondas">Ondas</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="mult">Multiplicaciones</button>
+      </div>
+
+      <h2 class="label">Modo</h2>
+      <div class="chips" id="modes" role="radiogroup" aria-label="Modo">
+        <button type="button" class="chip" role="radio" aria-checked="true" data-value="libre">Práctica libre</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-value="reto">Reto de 60 s</button>
+      </div>
+
+      <button type="button" id="start" class="btn primary big">Empezar</button>
+    </section>
+
+    <!-- Pantalla de juego -->
+    <section id="game" class="screen" hidden>
+      <div class="status">
+        <div class="stats">
+          <span id="okCount" class="stat">✓ 0</span>
+          <span id="badCount" class="stat">✗ 0</span>
+          <span id="skipCount" class="stat">↷ 0</span>
+        </div>
+        <div id="timer" class="timer" hidden>60</div>
+      </div>
+      <div id="timebar" class="timebar" hidden><div id="timefill"></div></div>
+
+      <p id="topicTag" class="tag"></p>
+      <h2 id="question" class="question" aria-live="polite"></h2>
+
+      <div id="inputs" class="inputs"></div>
+      <div id="choices" class="choices" hidden></div>
+
+      <div id="feedback" class="feedback" hidden aria-live="polite">
+        <strong id="fbTitle"></strong>
+        <p id="fbText"></p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="submit" class="btn primary">Responder</button>
+        <button type="button" id="skip" class="btn ghost">Saltar</button>
+        <button type="button" id="next" class="btn primary" hidden>Siguiente ↵</button>
+        <button type="button" id="finish" class="btn link">Terminar</button>
+      </div>
+      <p id="hint" class="hint">Pulsa Enter para responder y otra vez Enter para pasar a la siguiente.</p>
+    </section>
+
+    <!-- Resultados -->
+    <section id="results" class="screen" hidden>
+      <h2 id="resTitle" class="res-title">Resultados</h2>
+      <div class="score-grid">
+        <div class="score ok"><span id="resOk">0</span><small>Aciertos</small></div>
+        <div class="score bad"><span id="resBad">0</span><small>Errores</small></div>
+        <div class="score skip"><span id="resSkip">0</span><small>Saltadas</small></div>
+      </div>
+      <p id="resLine" class="lead"></p>
+      <div class="actions">
+        <button type="button" id="reviewBtn" class="btn ghost" hidden>Revisar mis errores</button>
+        <button type="button" id="again" class="btn primary">Practicar de nuevo</button>
+        <button type="button" id="change" class="btn link">Cambiar tema o modo</button>
+      </div>
+      <div id="review" class="review" hidden>
+        <h3>Para repasar</h3>
+        <ol id="reviewList"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
